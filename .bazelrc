@@ -1,5 +1,5 @@
 common --incompatible_strict_action_env
-build --per_file_copt=^//.*\.c$@-std=c23,-Wall,-Wextra,-Werror
+build --per_file_copt=^//.*\.c$@-std=c99,-Wall,-Wextra,-Wpedantic,-Werror
 test --test_output=errors
 coverage --config=coverage
 coverage --combined_report=none

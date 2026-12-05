@@ -6,6 +6,20 @@ Run `.bin/setup` once to download `bazel` and `buildifier`. The C toolchain is
 [hermetic-llvm](https://github.com/hermeticbuild/hermetic-llvm), so no system
 compiler or SDK is needed.
 
+On Windows, run `.bin/setup` from Git Bash. Git Bash rewrites arguments that
+look like Unix paths, including Bazel labels such as `//...`, so either set
+`MSYS_NO_PATHCONV=1` there or run `.bin\bazel` from PowerShell or `cmd`.
+
+## Portability
+
+All C in this repository is ISO C99. The build passes
+`-std=c99 -Wall -Wextra -Wpedantic -Werror` to every `.c` file, so language
+extensions and features from later standards fail to compile.
+
+Anything specific to one compiler or platform goes behind `#if` or `#ifdef`
+with a fallback for everything else, as `TEST_PRINTF_FORMAT` does in
+[`clib/testing/test.h`](../clib/testing/test.h).
+
 ## Testing
 
 Use:

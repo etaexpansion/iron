@@ -2,7 +2,7 @@
 
 #include "clib/testing/test.h"
 
-static const struct str keywords[] = {STR("fn"), STR("let")};
+static const struct str keywords[] = {STR_INIT("fn"), STR_INIT("let")};
 
 static void literals_measure_themselves(struct test *t) {
   EXPECT_EQ(t, STR("").len, 0);

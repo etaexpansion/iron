@@ -18,10 +18,21 @@ struct str {
 };
 
 /**
- * Builds a str from a string literal, measuring it at compile time. It can
- * also be used to initialize static data.
+ * Initializes a str from a string literal, measuring it at compile time. It
+ * expands to a brace-enclosed initializer rather than an expression, which
+ * makes it the form to use for data with static storage duration: C99 does
+ * not accept a compound literal such as STR there.
+ *
+ *     static const struct str keywords[] = {STR_INIT("fn"), STR_INIT("let")};
  */
-#define STR(literal) ((struct str){"" literal "", sizeof(literal) - 1})
+#define STR_INIT(literal) {"" literal "", sizeof(literal) - 1}
+
+/**
+ * Builds a str from a string literal, measuring it at compile time. It is an
+ * expression, so it can be passed, returned, and assigned. Use STR_INIT to
+ * initialize static data.
+ */
+#define STR(literal) ((struct str)STR_INIT(literal))
 
 /**
  * Builds a str from a null-terminated string, for values handed over by C

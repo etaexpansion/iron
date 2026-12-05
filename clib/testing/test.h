@@ -42,7 +42,7 @@ struct test_case {
 };
 
 /** Builds a test_case named after the given test function. */
-#define TEST_CASE(fn) {STR(#fn), fn}
+#define TEST_CASE(fn) {STR_INIT(#fn), fn}
 
 /**
  * Runs, in order, every case whose name contains filter, writing a report to
@@ -67,9 +67,22 @@ int test_main(int argc, char **argv, const struct test_case *cases,
                      stdout);                                                  \
   }
 
+/**
+ * Marks a function as taking a printf-style format string, so that compilers
+ * which can check its arguments do so. format_index and first_argument_index
+ * are the 1-based positions of the format string and of the first argument
+ * it consumes. It expands to nothing on compilers without such a check.
+ */
+#if defined(__GNUC__) || defined(__clang__)
+#define TEST_PRINTF_FORMAT(format_index, first_argument_index)                 \
+  __attribute__((format(printf, format_index, first_argument_index)))
+#else
+#define TEST_PRINTF_FORMAT(format_index, first_argument_index)
+#endif
+
 /** Records a failure at the given location with a printf-style message. */
 void test_fail(struct test *t, const char *file, int line, const char *format,
-               ...) __attribute__((format(printf, 4, 5)));
+               ...) TEST_PRINTF_FORMAT(4, 5);
 
 /** Checks a condition, recording a failure when it is false. */
 bool test_check(struct test *t, const char *file, int line, bool condition,
