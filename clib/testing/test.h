@@ -1,5 +1,5 @@
-#ifndef IRON_TESTING_TEST_H
-#define IRON_TESTING_TEST_H
+#ifndef IRON_CLIB_TESTING_TEST_H
+#define IRON_CLIB_TESTING_TEST_H
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -14,7 +14,7 @@
  * Write each test as a function, check behavior with the EXPECT and ASSERT
  * macros, and list the tests in TEST_MAIN:
  *
- *     #include "testing/test.h"
+ *     #include "clib/testing/test.h"
  *
  *     static void addition(struct test *t) {
  *         EXPECT_EQ(t, 1 + 1, 2);

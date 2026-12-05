@@ -15,9 +15,10 @@ Use:
 .bin/coverage
 ```
 
-Tests use the small in-house library in [`testing/`](testing/test.h): write
-each test as a function, check it with `EXPECT` and `ASSERT`, list the tests in
-`TEST_MAIN`, and depend on `//testing` from a `cc_test`.
+Tests use the small in-house library in
+[`clib/testing/`](../clib/testing/test.h): write each test as a function, check
+it with `EXPECT` and `ASSERT`, list the tests in `TEST_MAIN`, and depend on
+`//clib/testing` from a `cc_test`.
 
 `.bin/coverage` runs the tests with LLVM source-based coverage, prints an
 `llvm-cov` summary, and writes an HTML report and `lcov.info` to `coverage/`.

@@ -1,6 +1,6 @@
 #include "clib/str/str.h"
 
-#include "testing/test.h"
+#include "clib/testing/test.h"
 
 static const struct str keywords[] = {STR("fn"), STR("let")};
 
