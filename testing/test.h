@@ -37,8 +37,8 @@ typedef void test_fn(struct test *t);
 
 /** A named test function. */
 struct test_case {
-    struct str name;
-    test_fn *fn;
+  struct str name;
+  test_fn *fn;
 };
 
 /** Builds a test_case named after the given test function. */
@@ -60,12 +60,12 @@ int test_main(int argc, char **argv, const struct test_case *cases,
               size_t count, FILE *out);
 
 /** Defines main for a test binary that runs the given TEST_CASE entries. */
-#define TEST_MAIN(...)                                                 \
-    int main(int argc, char **argv) {                                  \
-        static const struct test_case cases[] = {__VA_ARGS__};         \
-        return test_main(argc, argv, cases,                            \
-                         sizeof cases / sizeof cases[0], stdout);      \
-    }
+#define TEST_MAIN(...)                                                         \
+  int main(int argc, char **argv) {                                            \
+    static const struct test_case cases[] = {__VA_ARGS__};                     \
+    return test_main(argc, argv, cases, sizeof cases / sizeof cases[0],        \
+                     stdout);                                                  \
+  }
 
 /** Records a failure at the given location with a printf-style message. */
 void test_fail(struct test *t, const char *file, int line, const char *format,
@@ -90,41 +90,41 @@ bool test_check_str_eq(struct test *t, const char *file, int line,
                        const char *expected_expression);
 
 /** Expects that a condition is true. */
-#define EXPECT(t, condition) \
-    test_check((t), __FILE__, __LINE__, (condition), #condition)
+#define EXPECT(t, condition)                                                   \
+  test_check((t), __FILE__, __LINE__, (condition), #condition)
 
 /** Expects that two integer expressions are equal. */
-#define EXPECT_EQ(t, actual, expected)                                \
-    test_check_eq((t), __FILE__, __LINE__, (intmax_t)(actual),        \
-                  (intmax_t)(expected), #actual, #expected)
+#define EXPECT_EQ(t, actual, expected)                                         \
+  test_check_eq((t), __FILE__, __LINE__, (intmax_t)(actual),                   \
+                (intmax_t)(expected), #actual, #expected)
 
 /** Expects that two struct str values are equal. */
-#define EXPECT_STR_EQ(t, actual, expected)                            \
-    test_check_str_eq((t), __FILE__, __LINE__, (actual), (expected),  \
-                      #actual, #expected)
+#define EXPECT_STR_EQ(t, actual, expected)                                     \
+  test_check_str_eq((t), __FILE__, __LINE__, (actual), (expected), #actual,    \
+                    #expected)
 
 /** Like EXPECT, but returns from the test on failure. */
-#define ASSERT(t, condition)            \
-    do {                                \
-        if (!EXPECT(t, condition)) {    \
-            return;                     \
-        }                               \
-    } while (0)
+#define ASSERT(t, condition)                                                   \
+  do {                                                                         \
+    if (!EXPECT(t, condition)) {                                               \
+      return;                                                                  \
+    }                                                                          \
+  } while (0)
 
 /** Like EXPECT_EQ, but returns from the test on failure. */
-#define ASSERT_EQ(t, actual, expected)            \
-    do {                                          \
-        if (!EXPECT_EQ(t, actual, expected)) {    \
-            return;                               \
-        }                                         \
-    } while (0)
+#define ASSERT_EQ(t, actual, expected)                                         \
+  do {                                                                         \
+    if (!EXPECT_EQ(t, actual, expected)) {                                     \
+      return;                                                                  \
+    }                                                                          \
+  } while (0)
 
 /** Like EXPECT_STR_EQ, but returns from the test on failure. */
-#define ASSERT_STR_EQ(t, actual, expected)            \
-    do {                                              \
-        if (!EXPECT_STR_EQ(t, actual, expected)) {    \
-            return;                                   \
-        }                                             \
-    } while (0)
+#define ASSERT_STR_EQ(t, actual, expected)                                     \
+  do {                                                                         \
+    if (!EXPECT_STR_EQ(t, actual, expected)) {                                 \
+      return;                                                                  \
+    }                                                                          \
+  } while (0)
 
 #endif

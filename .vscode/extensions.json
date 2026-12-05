@@ -1,6 +1,12 @@
 {
     "recommendations": [
-        "didericis.starlark",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "BazelBuild.vscode-bazel",
+        "vadimcn.vscode-lldb",
+        "ryanluker.vscode-coverage-gutters"
+    ],
+    "unwantedRecommendations": [
+        "ms-vscode.cpptools",
         "ms-vscode.cpptools-extension-pack"
     ]
 }

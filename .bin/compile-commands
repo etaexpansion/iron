@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bazel=.bin/bazel
+if [ $# -eq 0 ]; then
+    set -- //...
+fi
+
+python=$(command -v python3 || command -v python || true)
+if [ -z "$python" ]; then
+    echo "error: python3 or python is required on PATH" >&2
+    exit 1
+fi
+
+output_base=$("$bazel" info output_base 2>/dev/null)
+"$bazel" aquery --output=jsonproto "mnemonic('CppCompile', set($*))" 2>/dev/null \
+    | "$python" -I -c '
+import json
+import re
+import sys
+
+root, output_base = sys.argv[1], sys.argv[2]
+external = re.compile(r"^((?:-[^=]+=)?)external/")
+commands = []
+for action in json.load(sys.stdin).get("actions", []):
+    args = [external.sub(lambda m: m.group(1) + output_base + "/external/", a)
+            for a in action["arguments"]]
+    commands.append({
+        "directory": root,
+        "file": root + "/" + args[args.index("-c") + 1],
+        "arguments": args,
+    })
+json.dump(commands, sys.stdout, indent=2)
+sys.stdout.write("\n")
+' "$PWD" "$output_base" > compile_commands.json.tmp
+mv compile_commands.json.tmp compile_commands.json

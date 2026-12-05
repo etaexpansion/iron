@@ -3,5 +3,9 @@
 !.bin/.gitkeep
 !.bin/setup
 !.bin/coverage
+!.bin/clangd
+!.bin/compile-commands
 /bazel-*
 /coverage/
+/compile_commands.json
+/.cache/

@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bazel=.bin/bazel
+.bin/compile-commands >&2 || echo "warning: could not refresh compile_commands.json" >&2
+"$bazel" build @llvm//tools:clangd >&2
+output_base=$("$bazel" info output_base 2>/dev/null)
+exec "$output_base/$("$bazel" cquery --output=files @llvm//tools:clangd 2>/dev/null)" "$@"

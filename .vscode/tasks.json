@@ -1,0 +1,71 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "cwd": "${workspaceFolder}"
+    },
+    "tasks": [
+        {
+            "label": "bazel: build //...",
+            "type": "process",
+            "command": "${workspaceFolder}/.bin/bazel",
+            "args": ["build", "//..."],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": ["relative", "${workspaceFolder}"]
+            }
+        },
+        {
+            "label": "bazel: test //...",
+            "type": "process",
+            "command": "${workspaceFolder}/.bin/bazel",
+            "args": ["test", "//..."],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": ["relative", "${workspaceFolder}"]
+            }
+        },
+        {
+            "label": "bazel: test current package",
+            "type": "process",
+            "command": "${workspaceFolder}/.bin/bazel",
+            "args": ["test", "//${relativeFileDirname}:all"],
+            "group": "test",
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": ["relative", "${workspaceFolder}"]
+            }
+        },
+        {
+            "label": "bazel: build current file's target (dbg)",
+            "type": "process",
+            "command": "${workspaceFolder}/.bin/bazel",
+            "args": ["build", "--compilation_mode=dbg", "//${relativeFileDirname}:${fileBasenameNoExtension}"],
+            "group": "build",
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": ["relative", "${workspaceFolder}"]
+            }
+        },
+        {
+            "label": "coverage",
+            "type": "process",
+            "command": "${workspaceFolder}/.bin/coverage",
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "refresh compile_commands.json",
+            "type": "process",
+            "command": "${workspaceFolder}/.bin/compile-commands",
+            "problemMatcher": []
+        }
+    ]
+}

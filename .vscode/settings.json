@@ -1,0 +1,39 @@
+{
+    "terminal.integrated.env.osx": {
+        "PATH": "${workspaceFolder}/.bin:${env:PATH}"
+    },
+    "terminal.integrated.env.linux": {
+        "PATH": "${workspaceFolder}/.bin:${env:PATH}"
+    },
+    "bazel.executable": ".bin/bazel",
+    "clangd.path": "${workspaceFolder}/.bin/clangd",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}",
+        "--background-index",
+        "--completion-style=detailed",
+        "--header-insertion-decorators"
+    ],
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "files.associations": {
+        "*.h": "c"
+    },
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
+    },
+    "files.watcherExclude": {
+        "**/bazel-*/**": true,
+        "**/.cache/**": true
+    },
+    "search.exclude": {
+        "**/bazel-*": true,
+        "**/.cache": true,
+        "coverage": true,
+        "compile_commands.json": true
+    },
+    "search.followSymlinks": false,
+    "coverage-gutters.coverageBaseDir": "coverage",
+    "coverage-gutters.coverageFileNames": [
+        "lcov.info"
+    ]
+}

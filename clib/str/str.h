@@ -13,8 +13,8 @@
  * string.
  */
 struct str {
-    const char *data;
-    size_t len;
+  const char *data;
+  size_t len;
 };
 
 /**
