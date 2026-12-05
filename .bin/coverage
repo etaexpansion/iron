@@ -1,0 +1,72 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bazel=.bin/bazel
+out=coverage
+if [ $# -eq 0 ]; then
+    set -- //...
+fi
+
+"$bazel" coverage "$@"
+
+execroot=$("$bazel" info --config=coverage execution_root 2>/dev/null)
+llvm_cov=$execroot/$("$bazel" cquery --config=coverage --output=files @llvm//tools:llvm-cov 2>/dev/null)
+llvm_profdata=$execroot/$("$bazel" cquery --config=coverage --output=files @llvm//tools:llvm-profdata 2>/dev/null)
+
+profiles=()
+objects=()
+while read -r label; do
+    path=${label#//}
+    path=${path/://}
+    path=${path#/}
+    found=0
+    while read -r profile; do
+        profiles+=("$profile")
+        found=1
+    done < <(find "bazel-testlogs/$path" -name coverage.dat)
+    if [ "$found" -eq 1 ]; then
+        objects+=(-object "bazel-bin/$path")
+    fi
+done < <("$bazel" query "tests(set($*))" 2>/dev/null)
+
+if [ ${#profiles[@]} -eq 0 ]; then
+    echo "no coverage profiles were produced for: $*" >&2
+    exit 1
+fi
+
+rm -rf "$out"
+mkdir -p "$out"
+"$llvm_profdata" merge -sparse -o "$out/coverage.profdata" "${profiles[@]}"
+
+args=(
+    -instr-profile "$out/coverage.profdata"
+    -ignore-filename-regex='_test\.c$'
+    -ignore-filename-regex='^external/'
+    "${objects[@]}"
+)
+"$llvm_cov" show -format=html -output-dir="$out/html" "${args[@]}"
+"$llvm_cov" export -format=lcov "${args[@]}" > "$out/lcov.info"
+report=$("$llvm_cov" report "${args[@]}")
+echo "$report"
+echo
+echo "HTML report: $out/html/index.html"
+echo "LCOV report: $out/lcov.info"
+
+status=0
+missed=$(echo "$report" | awk '$1 == "TOTAL" { print $3 + $6 + $9 + $12 }')
+if [ "$missed" != 0 ]; then
+    echo "error: coverage is below 100% (see the Missed columns above)" >&2
+    status=1
+fi
+sources="filter('\\.c\$', labels(srcs, kind('cc_.* rule', set($*)) except tests(set($*))))"
+while read -r label; do
+    path=${label#//}
+    path=${path/://}
+    path=${path#/}
+    if ! grep -qxF "SF:$path" "$out/lcov.info"; then
+        echo "error: $path is not exercised by any test" >&2
+        status=1
+    fi
+done < <("$bazel" query "$sources" 2>/dev/null)
+exit "$status"

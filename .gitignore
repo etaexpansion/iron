@@ -2,4 +2,6 @@
 .bin/*
 !.bin/.gitkeep
 !.bin/setup
-bazel-*
+!.bin/coverage
+/bazel-*
+/coverage/

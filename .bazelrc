@@ -1,0 +1,8 @@
+common --incompatible_strict_action_env
+build --per_file_copt=^//.*\.c$@-std=c23,-Wall,-Wextra,-Werror
+test --test_output=errors
+coverage --config=coverage
+coverage --combined_report=none
+build:coverage --collect_code_coverage
+build:coverage --experimental_use_llvm_covmap
+build:coverage --instrumentation_filter=^//

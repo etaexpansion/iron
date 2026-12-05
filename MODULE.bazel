@@ -1,0 +1,6 @@
+module(name = "iron")
+
+bazel_dep(name = "rules_cc", version = "0.2.29")
+bazel_dep(name = "llvm", version = "0.8.27")
+
+register_toolchains("@llvm//toolchain:all")
