@@ -20,6 +20,12 @@ Anything specific to one compiler or platform goes behind `#if` or `#ifdef`
 with a fallback for everything else, as `TEST_PRINTF_FORMAT` does in
 [`clib/testing/test.h`](../clib/testing/test.h).
 
+[GitHub Actions](../.github/workflows/test.yml) runs `.bin/bazel test //...` on
+Linux x86_64, macOS ARM64, and Windows x86_64 for every pull request and every
+push to `main`. It also checks each `.c` file with
+`gcc -std=c99 -pedantic-errors`, because Clang quietly accepts a few constructs
+that C99 does not, such as a compound literal initializing static data.
+
 ## Testing
 
 Use:
