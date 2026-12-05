@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-Run `.bin/setup` once to download `bazel`. The C toolchain is
+Run `.bin/setup` once to download `bazel` and `buildifier`. The C toolchain is
 [hermetic-llvm](https://github.com/hermeticbuild/hermetic-llvm), so no system
 compiler or SDK is needed.
 

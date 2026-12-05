@@ -4,4 +4,5 @@ cd "$(dirname "$0")"
 os=$(uname -s | tr A-Z a-z)
 arch=$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')
 curl -fL -o bazel "https://github.com/bazelbuild/bazelisk/releases/download/v1.31.0/bazelisk-$os-$arch"
-chmod +x bazel
+curl -fL -o buildifier "https://github.com/bazelbuild/buildtools/releases/download/v10.2.0/buildifier-$os-$arch"
+chmod +x bazel buildifier

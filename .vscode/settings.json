@@ -6,6 +6,8 @@
         "PATH": "${workspaceFolder}/.bin:${env:PATH}"
     },
     "bazel.executable": ".bin/bazel",
+    "bazel.buildifier.executable": ".bin/buildifier",
+    "bazel.buildifierExecutable": ".bin/buildifier",
     "clangd.path": "${workspaceFolder}/.bin/clangd",
     "clangd.arguments": [
         "--compile-commands-dir=${workspaceFolder}",
@@ -19,6 +21,10 @@
     },
     "[c]": {
         "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
+    },
+    "[starlark]": {
+        "editor.defaultFormatter": "BazelBuild.vscode-bazel",
         "editor.formatOnSave": true
     },
     "files.watcherExclude": {
