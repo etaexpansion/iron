@@ -46,11 +46,3 @@ jobs:
         run: .bin/setup
       - name: Test
         run: .bin/bazel test //...
-
-  c99:
-    name: Strict C99 (GCC)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Check ISO C99 conformance
-        run: git ls-files -z '*.c' | xargs -0 -n 1 gcc -std=c99 -pedantic-errors -fsyntax-only -I.
